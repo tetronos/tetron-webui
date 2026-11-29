@@ -14,8 +14,8 @@
 
 function currentTheme() {
   const saved = localStorage.getItem("tetron-webui-theme");
-  if (saved) return saved;
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  // Light unless the viewer picked dark with the toggle.
+  return saved === "dark" ? "dark" : "light";
 }
 
 function applyTheme(theme) {
