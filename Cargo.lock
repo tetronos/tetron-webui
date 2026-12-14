@@ -3296,8 +3296,8 @@ dependencies = [
 
 [[package]]
 name = "tetron-proto"
-version = "0.15.17"
-source = "git+https://github.com/tetronos/tetron?tag=v0.15.17#a504c20da9987c6b24dd1a1c5ad4c4a5a87d8492"
+version = "0.16.2"
+source = "git+https://github.com/tetronos/tetron?tag=v0.16.2#867c7e4fe01eb0d5df9f9fc6f4b40c5cf0f9d353"
 dependencies = [
  "anyhow",
  "blake3",
