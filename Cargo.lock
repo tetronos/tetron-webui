@@ -3296,8 +3296,8 @@ dependencies = [
 
 [[package]]
 name = "tetron-proto"
-version = "0.15.17"
-source = "git+https://github.com/tetronos/tetron?tag=v0.15.17#a504c20da9987c6b24dd1a1c5ad4c4a5a87d8492"
+version = "0.17.0"
+source = "git+https://github.com/tetronos/tetron?tag=v0.17.0#e74a93795aa2efe67faa65fe8971886518c6d57a"
 dependencies = [
  "anyhow",
  "blake3",
@@ -3305,7 +3305,7 @@ dependencies = [
  "bytes",
  "derive_more",
  "futures",
- "iroh",
+ "iroh-base",
  "rmp-serde",
  "serde",
  "tokio",
