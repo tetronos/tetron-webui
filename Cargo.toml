@@ -25,8 +25,8 @@ clap = { version = "4", features = ["derive", "env"] }
 dirs = "6.0.0"
 # Needed directly for EndpointId (used decoding an invite code) -- version
 # must track tetron-proto's own pin so Cargo resolves both to the same
-# underlying type rather than two incompatible iroh versions.
-iroh = "1"
+# underlying type rather than two incompatible iroh-base versions.
+iroh-base = { version = "1", features = ["key"] }
 axum = "0.8"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "fs"] }
 serde = { version = "1", features = ["derive"] }

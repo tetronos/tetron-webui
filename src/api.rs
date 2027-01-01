@@ -298,7 +298,7 @@ pub struct JoinReq {
     /// The bs58 invite code as copy-pasted by the user, e.g. from another
     /// member running `tetron invite <net> create`. Decoded server-side
     /// (see `decode_invite` below) rather than in JavaScript, since the
-    /// decode logic depends on `bs58` + `iroh::EndpointId`, both already
+    /// decode logic depends on `bs58` + `iroh_base::EndpointId`, both already
     /// available on the Rust side and not worth re-implementing in JS.
     invite_code: String,
     #[serde(default)]
@@ -339,7 +339,7 @@ const ENCODED_LEN: usize = PAYLOAD_LEN + CHECKSUM_LEN;
 /// `DO-NOT-COMMIT/TODO_DETAILS.md`) when core added the checksum and this
 /// side wasn't updated; there is no compiler link between the two to catch
 /// drift automatically.
-fn decode_invite(code: &str) -> Result<(iroh::EndpointId, Vec<u8>), String> {
+fn decode_invite(code: &str) -> Result<(iroh_base::EndpointId, Vec<u8>), String> {
     let bytes = bs58::decode(code)
         .into_vec()
         .map_err(|e| format!("invalid invite code: {e}"))?;
@@ -366,7 +366,7 @@ fn decode_invite(code: &str) -> Result<(iroh::EndpointId, Vec<u8>), String> {
         .try_into()
         .map_err(|_| "invalid invite code: malformed network key".to_string())?;
     let secret = payload[32..].to_vec();
-    let network_pubkey = iroh::EndpointId::from_bytes(&net)
+    let network_pubkey = iroh_base::EndpointId::from_bytes(&net)
         .map_err(|e| format!("invalid network key in invite: {e}"))?;
     Ok((network_pubkey, secret))
 }
@@ -375,13 +375,13 @@ fn decode_invite(code: &str) -> Result<(iroh::EndpointId, Vec<u8>), String> {
 mod decode_invite_tests {
     use super::*;
 
-    fn test_id(seed: u8) -> iroh::EndpointId {
+    fn test_id(seed: u8) -> iroh_base::EndpointId {
         let mut key_bytes = [0u8; 32];
         key_bytes[0] = seed;
-        iroh::SecretKey::from(key_bytes).public()
+        iroh_base::SecretKey::from(key_bytes).public()
     }
 
-    fn encode_checksummed(network_pubkey: &iroh::EndpointId, secret: &[u8]) -> String {
+    fn encode_checksummed(network_pubkey: &iroh_base::EndpointId, secret: &[u8]) -> String {
         let mut bytes = Vec::with_capacity(PAYLOAD_LEN + CHECKSUM_LEN);
         bytes.extend_from_slice(network_pubkey.as_bytes());
         bytes.extend_from_slice(secret);
@@ -389,7 +389,7 @@ mod decode_invite_tests {
         bs58::encode(&bytes).into_string()
     }
 
-    fn encode_legacy(network_pubkey: &iroh::EndpointId, secret: &[u8]) -> String {
+    fn encode_legacy(network_pubkey: &iroh_base::EndpointId, secret: &[u8]) -> String {
         let mut bytes = Vec::with_capacity(PAYLOAD_LEN);
         bytes.extend_from_slice(network_pubkey.as_bytes());
         bytes.extend_from_slice(secret);
